@@ -1,36 +1,87 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AutoPitch
 
-## Getting Started
+AutoPitch is a Next.js-based application designed for intelligent resume generation and automated job pitching. It leverages web scraping automation and a robust 3-Tier AI Language Model routing system to evaluate jobs, extract data, and generate tailored pitches and resumes.
 
-First, run the development server:
+## 🚀 Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### Core Framework
+*   **Framework:** [Next.js 16.1](https://nextjs.org/) (App Router)
+*   **UI Library:** React 19
+*   **Language:** TypeScript
+*   **Styling:** Tailwind CSS v4
+*   **Icons:** Lucide React
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### AI & LLM Infrastructure (3-Tier Router)
+AutoPitch utilizes a resilient, 100% free multi-tier LLM routing system built into `src/lib/llm.ts`:
+*   **Tier 1 (Primary):** Google **Gemini 2.5 Flash** (via `@google/genai`) - High Capacity & Speed.
+*   **Tier 2 (Fast Fallback):** Groq **Llama 3.3 70B Versatile** (via `groq-sdk`) - High Intelligence.
+*   **Tier 3 (Ultra-Safe):** Groq **Llama 3.1 8B Instant** (via `groq-sdk`) - Generous Quota for maximum stability.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Database
+*   **Provider:** [Neon Serverless Postgres](https://neon.tech/) (`@neondatabase/serverless`)
+*   **Connection:** Singleton `pg` Pool optimized for Next.js hot reloads and serverless environments (`src/lib/db.ts`).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Automation & Scraping
+*   **Browser Automation:** [Puppeteer](https://pptr.dev/) & `puppeteer-extra`
+*   **Evasion:** `puppeteer-extra-plugin-stealth` (Bypasses bot detection during job board scraping)
 
-## Learn More
+### Testing
+*   **End-to-End (E2E) Testing:** [Playwright](https://playwright.dev/) (`@playwright/test`)
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Getting Started
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Prerequisites
+*   Node.js (v20+ recommended)
+*   npm, yarn, pnpm, or bun
+*   API Keys for Google Gemini, Groq, and a Neon Postgres Database URL.
 
-## Deploy on Vercel
+### Installation & Setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1.  **Clone the repository and install dependencies:**
+    ```bash
+    npm install
+    # or
+    yarn install
+    ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2.  **Environment Variables:**
+    Copy `.env.example` to `.env` and fill in your keys:
+    ```env
+    DATABASE_URL="postgresql://user:password@endpoint.neon.tech/dbname?sslmode=require"
+    GEMINI_API_KEY="your_gemini_api_key_here"
+    GROQ_API_KEY="your_groq_api_key_here"
+    ```
+
+3.  **Run the Setup Script (Optional but recommended):**
+    ```bash
+    npm run setup
+    ```
+
+4.  **Start the Development Server:**
+    ```bash
+    npm run dev
+    ```
+    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+---
+
+## 💻 Available Scripts
+
+*   `npm run dev` - Starts the Next.js development server.
+*   `npm run build` - Builds the application for production.
+*   `npm run start` - Starts the Next.js production server.
+*   `npm run chrome` or `npm run start-chrome` - Runs the `./scripts/launch-chrome.sh` script (useful for remote-debugging-port 9222 Chrome instances for Auto-Submitter).
+*   `npm run test:e2e` - Runs Playwright end-to-end tests.
+*   `npm run test:e2e:ui` - Runs Playwright E2E tests with the interactive UI.
+*   `npm run lint` - Runs ESLint.
+
+---
+
+## 📂 Project Structure
+
+*   `src/app/` - Next.js App Router pages and API routes (e.g., `/api/generate-resume`, `/api/map-fields`).
+*   `src/lib/` - Shared utilities, Database configuration (`db.ts`), and LLM routing (`llm.ts`).
+*   `scripts/` - Shell scripts for environment setup and Chrome launcher.
+*   `e2e/` - Playwright End-to-End test suites.

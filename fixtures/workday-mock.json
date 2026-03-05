@@ -1,0 +1,193 @@
+[
+    {
+        "fieldName": "legalName.firstName",
+        "label": "First Name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "First Name",
+        "section": "Personal Information"
+    },
+    {
+        "fieldName": "legalName.lastName",
+        "label": "Last Name",
+        "type": "text",
+        "required": true,
+        "options": [],
+        "placeholder": "Last Name",
+        "section": "Personal Information"
+    },
+    {
+        "fieldName": "address.addressLine1",
+        "label": "Address Line 1",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "Street Address",
+        "section": "Personal Information"
+    },
+    {
+        "fieldName": "address.city",
+        "label": "City",
+        "type": "text",
+        "required": false,
+        "options": [],
+        "placeholder": "City",
+        "section": "Personal Information"
+    },
+    {
+        "fieldName": "address.countryRegion",
+        "label": "Country / Region",
+        "type": "select",
+        "required": true,
+        "options": [
+            "United Arab Emirates",
+            "United States",
+            "United Kingdom",
+            "Canada",
+            "Australia",
+            "India",
+            "Germany",
+            "France",
+            "Singapore",
+            "Other"
+        ],
+        "section": "Personal Information"
+    },
+    {
+        "fieldName": "phone.deviceType",
+        "label": "Phone Device Type",
+        "type": "select",
+        "required": false,
+        "options": [
+            "Mobile",
+            "Home",
+            "Work"
+        ],
+        "section": "Personal Information"
+    },
+    {
+        "fieldName": "phone.number",
+        "label": "Phone Number",
+        "type": "tel",
+        "required": true,
+        "options": [],
+        "placeholder": "+971 50 000 0000",
+        "section": "Personal Information"
+    },
+    {
+        "fieldName": "email",
+        "label": "Email Address",
+        "type": "email",
+        "required": true,
+        "options": [],
+        "placeholder": "your@email.com",
+        "section": "Personal Information"
+    },
+    {
+        "fieldName": "howDidYouHear",
+        "label": "How did you hear about us?",
+        "type": "select",
+        "required": false,
+        "options": [
+            "LinkedIn",
+            "Company Website",
+            "Job Board",
+            "Employee Referral",
+            "Recruiter",
+            "University / Career Fair",
+            "Other"
+        ],
+        "section": "Application Questions"
+    },
+    {
+        "fieldName": "veteran",
+        "label": "Are you a veteran?",
+        "type": "radio",
+        "required": false,
+        "options": [
+            "Yes",
+            "No",
+            "I don't wish to answer"
+        ],
+        "section": "Voluntary Disclosure"
+    },
+    {
+        "fieldName": "disability",
+        "label": "Do you have a disability?",
+        "type": "radio",
+        "required": false,
+        "options": [
+            "Yes",
+            "No",
+            "I don't wish to answer"
+        ],
+        "section": "Voluntary Disclosure"
+    },
+    {
+        "fieldName": "sponsorship",
+        "label": "Will you now or in the future require sponsorship for an employment visa?",
+        "type": "radio",
+        "required": true,
+        "options": [
+            "Yes",
+            "No"
+        ],
+        "section": "Work Authorization"
+    },
+    {
+        "fieldName": "workAuthorized",
+        "label": "Are you legally authorized to work in this country?",
+        "type": "radio",
+        "required": true,
+        "options": [
+            "Yes",
+            "No"
+        ],
+        "section": "Work Authorization"
+    },
+    {
+        "fieldName": "linkedIn",
+        "label": "LinkedIn Profile URL",
+        "type": "url",
+        "required": false,
+        "options": [],
+        "placeholder": "https://linkedin.com/in/your-profile",
+        "section": "Application Questions"
+    },
+    {
+        "fieldName": "website",
+        "label": "Website / Portfolio URL",
+        "type": "url",
+        "required": false,
+        "options": [],
+        "placeholder": "https://yourportfolio.com",
+        "section": "Application Questions"
+    },
+    {
+        "fieldName": "coverLetter",
+        "label": "Cover Letter / Additional Information",
+        "type": "textarea",
+        "required": false,
+        "options": [],
+        "placeholder": "Tell us why you are a great fit for this role...",
+        "section": "Application Questions"
+    },
+    {
+        "fieldName": "resume",
+        "label": "Resume / CV",
+        "type": "file",
+        "required": true,
+        "options": [],
+        "accept": ".pdf,.doc,.docx",
+        "section": "Resume"
+    },
+    {
+        "fieldName": "agreedToTerms",
+        "label": "I agree to the Terms and Conditions and Privacy Policy",
+        "type": "checkbox",
+        "required": true,
+        "options": [],
+        "section": "Legal"
+    }
+]

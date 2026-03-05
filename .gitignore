@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# puppeteer profile data
+.chrome-session/
+
+# user personal data
+master_profile.json
+
+# puppeteer websocket connection state
+.ws-endpoint
+
+# agent and generated artifacts
+.agents/
+test-results/
+playwright-report/
+public/resumes/
